@@ -1,0 +1,10 @@
+[theme]
+base = "dark"
+showWidgetBorder = false
+showSidebarBorder = false
+
+[theme.dark]
+primaryColor = "#4053ff"
+backgroundColor = "#0E1117"
+secondaryBackgroundColor = "#262730"
+textColor = "#FAFAFA"
