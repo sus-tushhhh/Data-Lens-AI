@@ -1,5 +1,6 @@
 import streamlit as st
 from dataclasses import dataclass
+from typing import Literal
 
 # -----------------------------------------Page Config--------------------------------------------
 st.set_page_config(page_title=f"{st.session_state.page} | Data Lens AI", 
@@ -35,42 +36,35 @@ class Chat:
 
 user_input = st.chat_input(placeholder="Ask a question")
 
-def max_chat_area(type):
+if "chat_history" not in st.session_state or not st.session_state.chat_history:
+    st.info("Ask anything related to you data.")
+
+def max_chat_area(type: Literal["user", "ai"]):
     if type == "user":
         return st.columns([3, 7])[1]
     else:
         return st.columns([7, 3])[0]
 
 
-with st.container(height=580, autoscroll=True):
-    if "chat_history" in st.session_state:
-        for i in st.session_state.chat_history:
-            with max_chat_area("user"):
-                with st.container(horizontal=False, horizontal_alignment="right"):
-                    with st.chat_message(name="user", avatar="👨‍💻", width="content"):
-                        with st.container(border=True):
-                            st.text(i.user_msg)
-
-            with max_chat_area("ai"):
-                with st.container(horizontal=False, horizontal_alignment="left"):
-                    with st.chat_message(name="user", avatar="🧠", width="content"):
-                        with st.container(border=True):
-                            st.text(i.ai_msg)
-
-    else:
-        st.session_state.chat_history = []
-    
-    if user_input:
+if "chat_history" in st.session_state and st.session_state.chat_history:
+    for i in st.session_state.chat_history:
         with max_chat_area("user"):
-            with st.container(horizontal=True, horizontal_alignment="right"):
+            with st.container(horizontal=False, horizontal_alignment="right"):
                 with st.chat_message(name="user", avatar="👨‍💻", width="content"):
                     with st.container(border=True):
-                        st.text(user_input)
+                        st.text(i.user_msg)
 
         with max_chat_area("ai"):
-            with st.container(horizontal=True, horizontal_alignment="left"):
+            with st.container(horizontal=False, horizontal_alignment="left"):
                 with st.chat_message(name="user", avatar="🧠", width="content"):
-                    with st.container(border=True): 
-                        st.text("This is AI msg "*20)
+                    with st.container(border=True):
+                        st.text(i.ai_msg)
 
-        st.session_state.chat_history.append(Chat(user_input, "This is AI msg"*20))
+else:
+    st.session_state.chat_history = []
+
+if user_input:
+    ai_response = "This is AI msg "*20
+
+    st.session_state.chat_history.append(Chat(user_input, ai_response))
+    st.rerun()

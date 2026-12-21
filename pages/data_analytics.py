@@ -6,7 +6,8 @@ st.set_page_config(page_title=f"{st.session_state.page} | Data Lens AI",
                    initial_sidebar_state="expanded", 
                    layout='wide')
 st.title(f"Data Lens AI &nbsp;|&nbsp; :rainbow[{st.session_state.page}]", text_alignment='center')
-
+st.subheader(st.session_state.df.name)
+st.dataframe(st.session_state.df)
 
 with st.sidebar:
     with st.container(border=True):
